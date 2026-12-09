@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate-templates.mjs"
+    "validate": "node scripts/validate-templates.mjs",
+    "test:handoff": "node --test scripts/ollama-handoff.test.mjs"
   }
 }
