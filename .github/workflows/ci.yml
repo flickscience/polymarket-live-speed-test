@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main, automation-foundation]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,3 +19,5 @@ jobs:
           node-version: 22
       - name: Validate automation templates
         run: npm run validate
+      - name: Test local Ollama handoff policy (mocked endpoint)
+        run: npm run test:handoff
