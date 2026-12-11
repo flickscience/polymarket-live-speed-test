@@ -1,0 +1,15 @@
+[package]
+name = "polyfill-multi-live-tennis"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+futures-util = "0.3"
+polyfill-rs = { git = "https://github.com/jtranq/polyfill-rs", features = ["stream"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+rust_decimal = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
