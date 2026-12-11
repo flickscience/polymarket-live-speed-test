@@ -11,5 +11,5 @@ polyfill-rs = { git = "https://github.com/jtranq/polyfill-rs", features = ["stre
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
 rust_decimal = "1"
 serde_json = "1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time"] }
+tokio = { version = "1", features = ["full"] }
 tokio-tungstenite = { version = "0.21", features = ["native-tls"] }
