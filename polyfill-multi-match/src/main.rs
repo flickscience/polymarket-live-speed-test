@@ -4,6 +4,7 @@ use polyfill_rs::{Side, StreamMessage};
 use rust_decimal::Decimal;
 use serde_json::Value;
 use std::{collections::{BTreeMap, HashMap, HashSet}, time::{Duration, Instant}};
+use tokio::{select, time::interval};
 use tokio_tungstenite::{connect_async, tungstenite::Message};
 
 const GAMMA: &str = "https://gamma-api.polymarket.com/events";
@@ -111,9 +112,18 @@ async fn run_group(tokens: Vec<String>, meta: HashMap<String, Token>) -> Result<
     socket.send(Message::Text(sub.to_string())).await?;
     let mut books: HashMap<String, Book> = tokens.iter().map(|t| (t.clone(), Book::default())).collect();
     println!("Subscribed to {} outcome tokens", tokens.len());
-    while let Some(msg) = socket.next().await {
-        match msg? {
+    let mut heartbeat = interval(Duration::from_secs(10));
+    loop {
+        let incoming = select! {
+            _ = heartbeat.tick() => {
+                socket.send(Message::Text("PING".into())).await?;
+                continue;
+            }
+            msg = socket.next() => match msg { Some(msg) => msg?, None => break },
+        };
+        match incoming {
             Message::Text(raw) if raw == "PING" => socket.send(Message::Text("PONG".into())).await?,
+            Message::Text(raw) if raw == "PONG" => {},
             Message::Text(raw) => {
                 for event in decode_batch(&raw)? {
                     match &event {
